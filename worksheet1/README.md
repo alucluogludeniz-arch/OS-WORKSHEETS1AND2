@@ -23,7 +23,7 @@ make clean    # deletes the .o files and programs
 
 Then run one with e.g. `./task1`.
 
-Each program needs 3 things linked together: the task .asm file, asm_io.asm and driver.c. nasm makes .o files from the .asm files, gcc makes driver.o, and then gcc links them all into the program. We need `-m32` because the code is 32 bit and the server is 64 bit. I also added `-no-pie` because without it the linker was giving a warning about "relocation in read-only section".
+Each program needs 3 things linked together: the task .asm file, asm_io.asm and driver.c. nasm makes .o files from the .asm files, gcc makes driver.o, and then gcc links them all into the program. We need `-m32` because the code is 32 bit and the server is 64 bit. I also added `-no-pie` because without it the linker was giving a warning about "relocation in read-only section". On csctcloud there was another warning, "asm_io.o: missing .note.GNU-stack section implies executable stack", so I added `-z noexecstack`, which tells the linker the stack doesn't need to be executable.
 
 ---
 
