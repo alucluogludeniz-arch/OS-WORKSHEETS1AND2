@@ -23,7 +23,7 @@ make clean    # deletes the .o files and programs
 
 Then run one with e.g. `./task1`.
 
-Each program needs 3 things linked together: the task .asm file, asm_io.asm and driver.c. nasm makes .o files from the .asm files, gcc makes driver.o, and then gcc links them all into the program. We need `-m32` because the code is 32 bit and the server is 64 bit. I also added `-no-pie` because without it the linker was giving a warning about "relocation in read-only section". On csctcloud there was another warning, "asm_io.o: missing .note.GNU-stack section implies executable stack", so I added `-z noexecstack`, which tells the linker the stack doesn't need to be executable.
+Each program needs 3 things linked together: the task .asm file, asm_io.asm and driver.c. nasm makes .o files from the .asm files, gcc makes driver.o, and then gcc links them all into the program. We need `-m32` because the code is 32 bit and the server is 64 bit. I also added `-no-pie` because without it the linker was giving a warning about "relocation in read-only section".
 
 ---
 
@@ -111,10 +111,6 @@ Then there's a loop with ecx as the counter that prints the message count times.
 
 ![task2_welcome](screenshots/task2_welcome.png)
 
-And with 100 it gives the error:
-
-![task2_welcome error](screenshots/task2_welcome_error.png)
-
 Tests:
 
 | input | expected | got |
@@ -162,8 +158,6 @@ The positions start at 1 but the array index starts at 0, so I have to take 1 of
 
 ![task2_range](screenshots/task2_range.png)
 
-(the screenshot shows 1 to 10 giving 55, and 10 to 5 giving the error)
-
 Tests:
 
 | start, end | expected | got |
@@ -191,7 +185,7 @@ task1: src/driver.o src/task1.o src/asm_io.o
 
 The first part is the target (what gets made), after the colon are the files it needs, and the line underneath is the command (it has to start with a tab, not spaces). make only rebuilds something if one of the files it needs has changed, so if I only change task1.asm it doesn't build asm_io.o again.
 
-I tested it by doing `make clean` and then `make`, and all the programs built (the task1 screenshot above shows the full make output on csctcloud). Running `make` a second time just says "Nothing to be done for 'all'".
+I tested it by doing `make clean` and then `make`, and all the programs built. Running `make` a second time just says "Nothing to be done for 'all'".
 
 ---
 
