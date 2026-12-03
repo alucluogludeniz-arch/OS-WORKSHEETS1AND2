@@ -195,6 +195,12 @@ I tested it by doing `make clean` and then `make`, and all the programs built (t
 
 ---
 
+## References
+
+- Carter, P.A. (2019) *PC Assembly Language*. Available from Blackboard. (sections 2.2 and 2.3 for loops and conditionals)
+- UFCFWK-15-2 week 8 lecture slides, Introduction to Assembler (slides 18 and 22 for task 1).
+- GNU Make manual, https://www.gnu.org/software/make/manual/ (for the Makefile rules).
+
 ## Who I worked with / AI
 
 I didn't work with anyone else. I used Claude (AI) to help me understand the assembly stuff (registers, brackets vs no brackets, cmp and the jumps, arrays) and to help with writing and fixing the task 2 programs and the Makefile. I ran all the tests myself.
